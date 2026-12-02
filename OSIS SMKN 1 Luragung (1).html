@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b3d">
+<title>OSIS SMKN 1 Luragung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f9;--surface:#fff;--ink:#0f1b3d;--muted:#59658a;--line:#d8dfee;--accent:#2750c8;--sun:#ffc933;--navy:#0f1b3d;--ok:#12805a;--warn:#946300;--info:#2750c8;--bad:#c23b3b;--avl:36%;
+ --disp:"Bricolage Grotesque","Trebuchet MS",ui-sans-serif,system-ui,sans-serif;--body:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1229;--surface:#121d3d;--ink:#eef2fb;--muted:#9ba8c9;--line:#243159;--accent:#8fb0ff;--ok:#4fd4a0;--warn:#ffcf5a;--info:#8fb0ff;--bad:#ff8f8f;--avl:74%}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1229;--surface:#121d3d;--ink:#eef2fb;--muted:#9ba8c9;--line:#243159;--accent:#8fb0ff;--ok:#4fd4a0;--warn:#ffcf5a;--info:#8fb0ff;--bad:#ff8f8f;--avl:74%}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:20}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:12px max(18px,calc((100% - 1120px)/2))}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--sun);color:var(--navy);display:grid;place-items:center;font:800 19px var(--disp)}
+.brand b{display:block;font:800 15px/1.1 var(--disp)}.brand small{color:#b9c6ea;font-size:12px}
+.nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+.nav a{padding:8px 12px;border-radius:99px;text-decoration:none;color:#d3dcf5;font-weight:500;font-size:14px;white-space:nowrap}
+.nav a:hover{background:#ffffff1a;color:#fff}
+
+.btn{border:2px solid transparent;border-radius:12px;padding:10px 16px;font-weight:700;background:var(--sun);color:var(--navy);transition:transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.top .btn.ghost{border-color:#ffffff40;color:#fff}
+.btn.danger{background:transparent;border-color:var(--line);color:var(--bad)}
+.btn.sm{padding:5px 11px;font-size:12px;border-radius:9px}
+.hidden{display:none!important}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;padding:48px 0 30px;align-items:stretch}
+.hero h1{font-size:clamp(38px,6.4vw,72px);font-weight:800;max-width:11ch}
+.hero p{color:var(--muted);max-width:46ch;margin:18px 0 24px;font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.values{background:var(--navy);color:#fff;border-radius:24px;padding:26px 28px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.values::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--sun)}
+.values span{font:800 clamp(30px,4.2vw,46px)/1.12 var(--disp);letter-spacing:-.02em}
+.values span:nth-child(even){color:var(--sun);padding-left:22px}
+.values small{color:#b9c6ea;margin-bottom:10px;font-size:13px}
+
+.ledger{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--ink);margin-bottom:10px}
+.ledger div{padding:16px 4px 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ledger div+div{border-left:1px solid var(--line);padding-left:20px}
+.ledger b{font:800 38px/1 var(--disp)}.ledger span{color:var(--muted);font-size:14px}
+
+.sec{padding:44px 0 6px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px)}.sec-head p{margin:6px 0 0;color:var(--muted)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.field{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.field:focus{border-color:var(--accent);outline:none}
+.search{width:min(260px,100%)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center}
+.avatar{width:54px;height:54px;border-radius:16px;flex-shrink:0;display:grid;place-items:center;font:800 19px var(--disp);background:hsl(var(--h) 70% 50%/.2);color:hsl(var(--h) 60% var(--avl))}
+.person b{display:block;line-height:1.25}.person small{color:var(--muted)}
+.tag{display:inline-block;margin-top:6px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:12px;color:var(--muted)}
+.acts{display:flex;gap:6px;margin-top:9px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+.sums{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.chip{border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.hadir{--c:var(--ok)}.izin{--c:var(--warn)}.sakit{--c:var(--info)}.alfa{--c:var(--bad)}.belum{--c:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--muted);font-weight:500;font-size:13px}
+.empty{padding:34px 12px;text-align:center;color:var(--muted)}
+
+.agenda{display:grid;gap:12px}
+.event{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;align-items:center}
+.date{width:62px;flex-shrink:0;text-align:center;background:var(--sun);color:var(--navy);border-radius:14px;padding:8px 0}
+.date b{display:block;font:800 26px/1 var(--disp)}.date small{font-weight:700;font-size:12px}
+.event h3{font-size:18px}.event p{margin:3px 0 0;color:var(--muted);font-size:14px}.event .grow{flex:1;min-width:0}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.about p{color:var(--muted);max-width:60ch}.about h3{font-size:21px;margin:0 0 8px}
+.about .box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+
+.bar{background:color-mix(in srgb,var(--sun) 22%,var(--surface));border:1px solid color-mix(in srgb,var(--sun) 60%,transparent);border-radius:14px;padding:11px 14px;margin:16px 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:44px 18px 30px}
+
+dialog{border:0;border-radius:22px;padding:24px;width:min(480px,calc(100% - 28px));background:var(--surface);color:var(--ink);max-height:90vh}
+dialog::backdrop{background:#070e24b0}
+dialog h3{font-size:24px;margin-bottom:16px}
+.form{display:grid;gap:12px}.form label{display:grid;gap:5px;font-size:13px;font-weight:700}.form .field{width:100%;font-weight:400}
+.mact{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:30px}.grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.ledger b{font-size:30px}.ledger div+div{padding-left:12px}.ledger div{flex-direction:column;gap:2px}.event{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#atas"><div class="mark">O</div><div><b>OSIS SMKN 1 Luragung</b><small>Periode 2026–2027</small></div></a>
+  <nav class="nav" aria-label="Navigasi utama"><a href="#pengurus">Pengurus</a><a href="#absensi">Absensi</a><a href="#agenda">Agenda</a><a href="#tentang">Tentang</a></nav>
+  <button class="btn ghost sm" id="adminToggle">Mode pengelola</button>
+</header>
+
+<main class="wrap" id="atas">
+  <section class="hero">
+    <div>
+      <h1>Bersama, bergerak, berkarya untuk sekolah.</h1>
+      <p>Portal OSIS SMK Negeri 1 Luragung. Kenali pengurus, cek kehadiran rapat, dan lihat agenda kegiatan.</p>
+      <div class="cta"><a class="btn" href="#pengurus" style="text-decoration:none">Lihat pengurus</a><a class="btn ghost" href="#agenda" style="text-decoration:none">Lihat agenda</a></div>
+    </div>
+    <div class="values" aria-label="Nilai kepengurusan"><small>Nilai kepengurusan</small><span>Harti</span><span>Surti</span><span>Bukti</span><span>Bakti</span><span>Sajati</span></div>
+  </section>
+
+  <div class="ledger"><div><b id="statPeople">0</b><span>pengurus</span></div><div><b id="statMeet">0</b><span>pertemuan</span></div><div><b id="statEvents">0</b><span>agenda</span></div></div>
+
+  <div class="bar hidden" id="adminNotice"><span><b>Mode pengelola aktif.</b> Perubahan hanya tersimpan di browser ini.</span><button class="btn ghost sm" id="exitAdmin">Keluar</button></div>
+
+  <section class="sec" id="pengurus">
+    <div class="sec-head"><div><h2>Struktur kepengurusan</h2><p>Pengurus OSIS periode 2026–2027.</p></div>
+      <div class="tools"><input class="field search" id="searchPeople" type="search" placeholder="Cari nama atau jabatan" aria-label="Cari pengurus"><button class="btn hidden" id="addPerson">Tambah pengurus</button></div></div>
+    <div class="grid" id="peopleGrid"></div>
+  </section>
+
+  <section class="sec" id="absensi">
+    <div class="sec-head"><div><h2>Absensi pertemuan</h2><p>Rekap kehadiran rapat dan kegiatan.</p></div>
+      <div class="tools"><select class="field" id="meetingSelect" aria-label="Pilih pertemuan"></select><button class="btn ghost hidden" id="exportAttendance">Unduh CSV</button><button class="btn hidden" id="newMeeting">Buat pertemuan</button></div></div>
+    <div class="panel" id="attendanceArea"></div>
+  </section>
+
+  <section class="sec" id="agenda">
+    <div class="sec-head"><div><h2>Agenda dan kegiatan</h2><p>Jadwal kegiatan organisasi, diurutkan dari yang terdekat.</p></div><button class="btn hidden" id="addEvent">Tambah agenda</button></div>
+    <div class="agenda" id="agendaList"></div>
+  </section>
+
+  <section class="sec" id="tentang">
+    <div class="sec-head"><div><h2>Tentang OSIS</h2></div></div>
+    <div class="about">
+      <div><p>OSIS menjadi wadah bagi peserta didik untuk belajar berorganisasi, mengembangkan potensi, membangun kepemimpinan, dan menghadirkan kegiatan positif di lingkungan sekolah.</p></div>
+      <div class="box"><h3>Visi</h3><p style="margin:0">Mewujudkan OSIS yang berkarakter, aktif, inovatif, dan bertanggung jawab.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="foot">© 2026 OSIS SMK Negeri 1 Luragung · Perubahan data di Mode pengelola tersimpan di browser ini saja.</footer>
+
+<dialog id="modal"><h3 id="modalTitle"></h3><form class="form" id="modalForm"></form><div class="mact"><button class="btn ghost" id="cancelModal" type="button">Batal</button><button class="btn" id="saveModal" type="button">Simpan</button></div></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('osis_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('osis_'+k,JSON.stringify(v))}catch(e){}}};
+const seed=[['Ketua OSIS','Ketua OSIS'],['Wakil Ketua OSIS','Wakil Ketua'],['Sekretaris','Sekretaris'],['Bendahara','Bendahara']].map((p,i)=>({id:i+1,name:p[0],role:p[1],division:'Pengurus Inti',class:'XI'}));
+let people=store.get('people',seed),meetings=store.get('meetings',[]),events=store.get('events',[]),admin=false,modalAction=null;
+const STATUS=['Belum diisi','Hadir','Izin','Sakit','Alfa'];
+const esc=(s='')=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const initials=n=>n.split(' ').filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
+const cls=s=>s==='Belum diisi'?'belum':s.toLowerCase();
+const save=()=>{store.set('people',people);store.set('meetings',meetings);store.set('events',events);render()};
+const fmt=(d,o)=>new Date(d+'T00:00').toLocaleDateString('id-ID',o);
+
+function render(){
+  $('statPeople').textContent=people.length;$('statMeet').textContent=meetings.length;$('statEvents').textContent=events.length;
+  ['addPerson','newMeeting','addEvent'].forEach(id=>$(id).classList.toggle('hidden',!admin));
+  $('adminNotice').classList.toggle('hidden',!admin);
+  $('adminToggle').textContent=admin?'Mode publik':'Mode pengelola';
+
+  const q=$('searchPeople').value.toLowerCase();
+  const list=people.filter(p=>(p.name+' '+p.role+' '+(p.division||'')).toLowerCase().includes(q));
+  $('peopleGrid').innerHTML=list.map(p=>`<article class="person"><div class="avatar" style="--h:${hue(p.name)}">${esc(initials(p.name))}</div><div style="flex:1;min-width:0"><b>${esc(p.name)}</b><small>${esc(p.role)}${p.class?' · Kelas '+esc(p.class):''}</small><br><span class="tag">${esc(p.division||'Pengurus')}</span>${admin?`<div class="acts"><button class="btn ghost sm" onclick="editPerson(${p.id})">Edit</button><button class="btn danger sm" onclick="deletePerson(${p.id})">Hapus</button></div>`:''}</div></article>`).join('')
+    ||`<div class="empty" style="grid-column:1/-1">${q?'Tidak ada pengurus yang cocok. Coba kata kunci lain.':'Belum ada data pengurus.'}</div>`;
+
+  const sel=$('meetingSelect'),prev=sel.value;
+  sel.innerHTML='<option value="">Pilih pertemuan</option>'+meetings.map(m=>`<option value="${m.id}">${esc(m.title)} · ${esc(m.date)}</option>`).join('');
+  if(meetings.some(m=>String(m.id)===prev))sel.value=prev;
+  showAttendance();
+
+  const ev=[...events].sort((a,b)=>a.date.localeCompare(b.date));
+  $('agendaList').innerHTML=ev.map(e=>`<div class="event"><div class="date"><b>${fmt(e.date,{day:'numeric'})}</b><small>${fmt(e.date,{month:'short'})}</small></div><div class="grow"><h3>${esc(e.title)}</h3><p>${esc(e.time||'Waktu belum ditentukan')}${e.note?' · '+esc(e.note):''}</p></div>${admin?`<button class="btn danger sm" onclick="deleteEvent(${e.id})">Hapus</button>`:''}</div>`).join('')
+    ||`<div class="panel empty">Belum ada agenda.${admin?' Pilih Tambah agenda untuk membuat yang pertama.':''}</div>`;
+}
+
+function showAttendance(){
+  const m=meetings.find(x=>String(x.id)===$('meetingSelect').value);
+  $('exportAttendance').classList.toggle('hidden',!m);
+  if(!m){$('attendanceArea').innerHTML=`<div class="empty">${meetings.length?'Pilih pertemuan untuk melihat rekap kehadiran.':'Belum ada pertemuan.'+(admin?' Pilih Buat pertemuan untuk memulai.':'')}</div>`;return}
+  const get=p=>(m.attendance||{})[p.id]||'Belum diisi';
+  const count=s=>people.filter(p=>get(p)===s).length;
+  $('attendanceArea').innerHTML=`<h3>${esc(m.title)}</h3><small style="color:var(--muted)">${esc(fmt(m.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</small>
+  <div class="sums">${STATUS.map(s=>`<span class="chip ${cls(s)}">${s}: ${count(s)}</span>`).join('')}</div>
+  <div class="tablewrap"><table><thead><tr><th>Nama</th><th>Jabatan</th><th>Status</th></tr></thead><tbody>${people.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.role)}</td><td>${admin?`<select class="field" aria-label="Status ${esc(p.name)}" onchange="setStatus(${m.id},${p.id},this.value)">${STATUS.map(s=>`<option ${get(p)===s?'selected':''}>${s}</option>`).join('')}</select>`:`<span class="chip ${cls(get(p))}">${get(p)}</span>`}</td></tr>`).join('')}</tbody></table></div>`;
+}
+window.setStatus=(mid,pid,s)=>{const m=meetings.find(x=>x.id===mid);m.attendance=m.attendance||{};m.attendance[pid]=s;save()};
+
+function openModal(title,fields,action){
+  $('modalTitle').textContent=title;
+  $('modalForm').innerHTML=fields.map(f=>`<label>${f.label}<input class="field" name="${f.name}" type="${f.type||'text'}" value="${esc(f.value||'')}" placeholder="${esc(f.placeholder||'')}" ${f.required?'required':''}></label>`).join('');
+  modalAction=action;$('modal').showModal();
+}
+$('cancelModal').onclick=()=>$('modal').close();
+$('modalForm').onsubmit=e=>e.preventDefault();
+$('saveModal').onclick=()=>{const f=$('modalForm');if(!f.reportValidity())return;modalAction(Object.fromEntries(new FormData(f).entries()));$('modal').close()};
+
+const personFields=p=>[{label:'Nama lengkap',name:'name',value:p?.name,required:true},{label:'Jabatan',name:'role',value:p?.role,required:true},{label:'Bidang atau seksi',name:'division',value:p?.division},{label:'Kelas',name:'class',value:p?.class}];
+$('addPerson').onclick=()=>openModal('Tambah pengurus',personFields(),d=>{people.push({id:Date.now(),...d});save()});
+window.editPerson=id=>{const p=people.find(x=>x.id===id);openModal('Edit pengurus',personFields(p),d=>{Object.assign(p,d);save()})};
+window.deletePerson=id=>{if(confirm('Hapus pengurus ini?')){people=people.filter(p=>p.id!==id);save()}};
+
+$('newMeeting').onclick=()=>openModal('Buat pertemuan',[{label:'Nama pertemuan',name:'title',required:true},{label:'Tanggal',name:'date',type:'date',required:true}],d=>{const m={id:Date.now(),...d,attendance:{}};meetings.push(m);save();$('meetingSelect').value=String(m.id);showAttendance()});
+$('meetingSelect').onchange=showAttendance;
+$('exportAttendance').onclick=()=>{const m=meetings.find(x=>String(x.id)===$('meetingSelect').value);if(!m)return;
+  const rows=[['Nama','Jabatan','Status'],...people.map(p=>[p.name,p.role,m.attendance?.[p.id]||'Belum diisi'])];
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='absensi-'+m.date+'.csv';a.click()};
+
+$('addEvent').onclick=()=>openModal('Tambah agenda',[{label:'Nama kegiatan',name:'title',required:true},{label:'Tanggal',name:'date',type:'date',required:true},{label:'Waktu',name:'time',placeholder:'Contoh: 13.00–15.00'},{label:'Keterangan',name:'note'}],d=>{events.push({id:Date.now(),...d});save()});
+window.deleteEvent=id=>{if(confirm('Hapus agenda ini?')){events=events.filter(e=>e.id!==id);save()}};
+
+$('adminToggle').onclick=()=>{admin=!admin;render()};
+$('exitAdmin').onclick=()=>{admin=false;render()};
+$('searchPeople').oninput=render;
+render();
+</script>
+</body>
+</html>
